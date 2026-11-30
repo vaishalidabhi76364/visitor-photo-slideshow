@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Share your photos · Visitor Moments{% endblock %}
+{% block content %}
+<section class="panel upload-panel">
+  <p class="eyebrow">EVENT PHOTO WALL</p>
+  <h1>Share your moment</h1>
+  <p class="muted">Upload up to five photos. Your pictures will appear on the event slideshow.</p>
+  {% if request.args.get('uploaded') %}<div class="notice success">Your photos were uploaded successfully.</div>{% endif %}
+  {% if request.args.get('deleted') %}<div class="notice">Your photos have been deleted.</div>{% endif %}
+  <form id="upload-form" method="post" action="{{ url_for('upload_photos') }}" enctype="multipart/form-data">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label for="name">Your name</label>
+    <input id="name" name="name" type="text" maxlength="60" required placeholder="Enter your display name">
+    <label for="photos">Choose photos</label>
+    <input id="photos" name="photos" type="file" accept="image/jpeg,image/png,image/webp" multiple required>
+    <small>JPEG, PNG or WebP · Maximum 5 MB per photo · Up to 5 photos</small>
+    <div id="file-list" class="file-list"></div>
+    <label class="consent-row"><input type="checkbox" name="consent" required> <span>I confirm I have permission to share these photos publicly on the event display. I understand I can delete my photos later.</span></label>
+    <p class="privacy-note">Photos are automatically deleted after {{ config.PHOTO_TTL_DAYS if config.PHOTO_TTL_DAYS else 30 }} days. Image metadata is removed during processing. Only your name and photo are shown publicly.</p>
+    <button class="button" type="submit" id="submit-button">Upload photos</button>
+    <div class="progress-wrap" hidden id="progress-wrap"><div class="progress-track"><div id="progress-bar"></div></div><span id="progress-label">Uploading…</span></div>
+  </form>
+  <hr>
+  <form method="post" action="{{ url_for('delete_my_photos') }}" onsubmit="return confirm('Delete all photos linked to this browser? This cannot be undone.');">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <button class="button button-danger" type="submit">Delete my photos</button>
+    <small>This deletes photos associated with this browser's visitor cookie.</small>
+  </form>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/upload.js') }}"></script>{% endblock %}

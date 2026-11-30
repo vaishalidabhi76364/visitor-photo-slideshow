@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Event slideshow · Visitor Moments{% endblock %}
+{% block head %}<meta name="robots" content="noindex">{% endblock %}
+{% block content %}
+<section class="slideshow-shell">
+  <div class="slideshow-top"><div><p class="eyebrow">LIVE EVENT PHOTO WALL</p><h1>Shared moments</h1></div><span class="live-pill"><i></i> LIVE</span></div>
+  <div id="stage" class="stage">
+    <div class="empty-state" id="empty-state"><div class="empty-icon">✦</div><h2>Your memories go here</h2><p>Be part of the photo wall. Visit the upload page to share your pictures.</p><a class="button" href="{{ url_for('upload_page') }}">Upload a photo</a></div>
+    <img id="slide-image" alt="Visitor submitted event photo" hidden>
+    <div class="caption" id="caption" hidden></div>
+  </div>
+  <div class="slideshow-footer"><span id="slide-count">Waiting for photos</span><span>New uploads appear automatically</span></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/slideshow.js') }}"></script>{% endblock %}
